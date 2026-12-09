@@ -1,4 +1,22 @@
-# Day 2: Networks: IP, ports, services
+# Day 2: Networks – IP, Ports and Services
+
+## What I built
+Created a Python port scanner using the socket module to check nine common ports on my own machine (127.0.0.1).
+
+## What it printed
+The scanner checked nine ports and identified port 8000 (http-alt) as open.
+
+## What I learned
+An IP address identifies a device, while a port identifies a communication endpoint on that device. Open ports indicate services that are accepting connections.
+
+## Port 8000
+The script starts a local HTTP server on port 8000, which is why the scanner detects it as open.
+
+## Safety
+The scan was performed only on my own machine using the loopback address 127.0.0.1.
+
+## Output
+![output](output.png)# Day 2: Networks: IP, ports, services
 
 ## Learn
 - IP address = the building, port = the door number
