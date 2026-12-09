@@ -27,3 +27,26 @@ bash day-01/permissions.sh
 ```
 
 Put your work in this folder, push, and send the folder link in ByteClass.
+# Day 1 – Linux File Permissions
+
+## What I built
+Created a Bash script to demonstrate Linux file permissions using `chmod`, `ls`, and `stat`.
+
+## What the script printed
+- `secret.txt`: 600 (`-rw-------`)
+- `shared.txt`: 644 (`-rw-r--r--`)
+- Logged-in user: `josep`
+
+## What I learned
+- `chmod` changes file permissions.
+- `ls -l` displays permissions in symbolic format.
+- `stat -c %a` displays permissions in numeric format.
+- `whoami` identifies the currently logged-in user.
+
+## Understanding chmod 777
+Permission `777` gives the owner, group, and everyone else read, write, and execute access. This is dangerous because any local user or process with access to the file could modify or execute it. It violates the principle of least privilege.
+
+## Screenshot
+
+![Script output](output.png)
+
