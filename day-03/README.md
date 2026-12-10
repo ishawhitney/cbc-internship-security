@@ -28,3 +28,31 @@ python day-03/headers.py
 ```
 
 Put your work in this folder, push, and send the folder link in ByteClass.
+
+## What I Built
+
+I built a Python script using Flask's test client to inspect the HTTP response headers of the local practice application.
+
+## What It Printed
+
+The application returned HTTP 200 OK. The script identified five missing security headers.
+
+## What I Learned
+
+I learned that a successful HTTP response does not necessarily mean a website is secure. Security headers provide additional protection against common web attacks.
+
+## Missing Security Headers and Their Purpose
+
+1. **Content-Security-Policy (CSP):** Restricts the sources from which a browser can load content, helping reduce cross-site scripting (XSS) attacks.
+
+2. **X-Frame-Options:** Controls whether a webpage can be embedded in a frame, helping prevent clickjacking.
+
+3. **X-Content-Type-Options:** Prevents browsers from guessing file types (MIME sniffing), reducing certain content-injection risks.
+
+4. **Strict-Transport-Security (HSTS):** Tells browsers to use HTTPS for future connections to the website.
+
+5. **Referrer-Policy:** Controls how much referral information is shared when navigating to another website.
+
+## Output Screenshot
+
+![output](output.png)
