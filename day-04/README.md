@@ -1,28 +1,15 @@
 # Day 4: Passwords and hashing
 
-## Learn
-- Never store plain passwords
-- Hash + random salt + a slow function (PBKDF2, bcrypt)
-- Compare with a constant-time compare
+**What I built:** Implemented password hashing and verification using PBKDF2-HMAC-SHA256, a random salt, and constant-time comparison.
 
-## Steps
-1. Open your repo folder. Laptop: open Git Bash (Windows) or Terminal (Mac / Linux) and run `cd cbc-internship-security` then `git pull`. Windows: use Ubuntu (WSL); install it once with `wsl --install` in PowerShell (Run as administrator). Colab: in a cell run `!git clone https://github.com/<your-username>/cbc-internship-security.git` (first time only), then `%cd cbc-internship-security` and `!git pull`; in Colab put `!` before every command below.
-2. Make the folder: `mkdir -p day-04` (it is fine if it is already there).
-3. Make the file `day-04/passwords.py`: in VS Code press File > New File, paste the whole Script above, press Ctrl + S (Mac: Cmd + S) and save it as `day-04/passwords.py`. Colab: start a new cell with the line `%%writefile day-04/passwords.py`, paste the script under it and run the cell.
-4. Run it from the repo folder: `python day-04/passwords.py`. Colab: `!python day-04/passwords.py`.
-5. Read what it prints. No red error? Good. Take a screenshot of the output (Windows: Win + Shift + S, Mac: Cmd + Shift + 4).
-6. See how the same password gives two different stored values. Why? Write it in README.
-7. Finish `day-04/README.md`: 3 short lines (what you built, what it printed, one thing you learned) plus your answers to the steps above. Save the screenshot in the same folder as `output.png` and add the line `![output](output.png)`.
-8. Save it on GitHub: `git add .` then `git commit -m "Day 4: Passwords and hashing"` then `git push`. (No Git on this computer? On your repo page press Add file > Upload files, drop the files into the right folder and press Commit changes.)
-9. Open https://github.com/<your-username>/cbc-internship-security/tree/main/day-04 and check your files are there. Copy that address, paste it in the Day 4 box below and press Send. Day 5 opens at once.
-10. Stuck? `ModuleNotFoundError` = run `pip install -r requirements.txt`. `python: command not found` = use `python3`. `No such file or directory` / `FileNotFoundError` = you are not in the repo folder: run `cd cbc-internship-security` first. Still stuck: ask in the class Q&A with a screenshot.
+**What it printed:** The stored value was 97 characters. The same password produced different stored values. The correct password returned `True`, while the wrong password returned `False`.
 
-## Task
-Write hash_password and check_password with PBKDF2 and a random salt, and prove the right password passes and a wrong one fails.
+**What I learned:** Random salts make stored hashes unique, PBKDF2 makes password guessing more computationally expensive, and constant-time comparison helps reduce timing-based information leaks.
 
-## Run
-```
-python day-04/passwords.py
-```
+## Why does the same password produce two different stored values?
 
-Put your work in this folder, push, and send the folder link in ByteClass.
+Each call to `hash_password()` generates a new 16-byte random salt using `os.urandom(16)`. PBKDF2 uses this salt along with the password to derive the hash. Therefore, even identical passwords produce different stored values. The salt is stored alongside the hash for later verification.
+
+## Output
+
+![output](output.png)
