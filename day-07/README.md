@@ -26,3 +26,12 @@ python day-07/sqli.py
 ```
 
 Put your work in this folder, push, and send the folder link in ByteClass.
+# Day 7: SQL injection and the fix
+
+What I built: Created a Python script demonstrating a vulnerable login and a secure login using parameterised SQL queries.
+
+What it printed: The SQL injection attack logged in as admin using the vulnerable query. The fixed query rejected the attack with None, while normal login worked in both versions.
+
+What I learned: The input `admin' --` works because the quote closes the username string and `--` comments out the password check. Parameterised queries prevent this by treating user input as data instead of SQL code.
+
+![output](output_day7.png)
