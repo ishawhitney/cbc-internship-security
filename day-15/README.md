@@ -29,3 +29,9 @@ python day-15/release_check.py
 ```
 
 Put your work in this folder, push, and send the folder link in ByteClass.
+
+
+
+## Ethics Pledge
+
+I will only test systems I own or have written permission to test.
